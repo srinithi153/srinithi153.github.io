@@ -78,6 +78,12 @@ export const experience = {
   ],
 };
 
+/** Change the status to 'Completed' when you finish one. */
+export const certifications = [
+  { name: 'Google UX Design Professional Certificate', status: 'Completed' },
+  { name: 'Adobe Graphic Designer Professional Certificate', status: 'In progress' },
+];
+
 export const brands = {
   heading: '25+ brand collaborations edited',
   note: 'Videos made with these brands for Adersh Koushik’s accounts, edited by me. A selection:',
@@ -119,6 +125,7 @@ export const services = [
   { name: 'Color grading', detail: 'Matched shots first, then a look that suits the story.' },
   { name: 'Sound design', detail: 'Ambience, hits and silence. Half of what you feel is here.' },
   { name: 'Motion graphics', detail: 'Titles, captions and type that move with the cut.' },
+  { name: 'Graphic design', detail: 'Social posts, thumbnails, posters and ads, plus UI/UX screens for apps and websites.' },
 ];
 
 /** start/end are positions on the timeline, 0 to 100. Steps overlap because the real ones do. */

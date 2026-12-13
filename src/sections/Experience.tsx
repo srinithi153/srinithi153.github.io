@@ -1,7 +1,7 @@
 import { TrimHeading } from '../components/TrimHeading';
-import { brands, experience } from '../data/site';
+import { brands, certifications, experience } from '../data/site';
 
-/** Where the experience comes from: the jobs, then the brands behind the collaborations. */
+/** Where the experience comes from: the jobs, the brands behind the collaborations, then certificates. */
 export function Experience() {
   return (
     <section id="experience" data-tone="paper" className="gutter relative z-10 bg-paper pt-20 pb-4 sm:pt-28 lg:pt-36">
@@ -52,6 +52,18 @@ export function Experience() {
             </div>
           ))}
         </dl>
+      </div>
+
+      <div className="mt-20 lg:mt-28">
+        <h3 className="text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.02] font-bold">Certifications</h3>
+        <ul className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          {certifications.map((certificate) => (
+            <li key={certificate.name} className="border-t-2 border-ink pt-4">
+              <p className="max-w-[22ch] text-[clamp(1.375rem,2.1vw,2rem)] leading-[1.15] font-bold text-balance">{certificate.name}</p>
+              <p className="mt-2 text-ink-soft">{certificate.status}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

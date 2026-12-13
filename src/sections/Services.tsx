@@ -19,7 +19,7 @@ export function Services() {
 
   return (
     <section id="services" data-tone="paper" className="gutter relative z-10 bg-paper py-20 sm:py-28 lg:py-36">
-      <h2 className="text-xl font-semibold">What I can do for your footage</h2>
+      <h2 className="text-xl font-semibold">What I can do for you</h2>
       <ul ref={list} className="mt-8 border-b-2 border-ink">
         {services.map((service, i) => (
           <li
