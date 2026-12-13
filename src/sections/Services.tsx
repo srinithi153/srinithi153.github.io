@@ -25,6 +25,7 @@ export function Services() {
           <li
             key={service.name}
             data-active={i === active}
+            data-long={service.name.length > 18}
             className="service-row grid items-center gap-x-10 gap-y-1.5 border-t-2 border-ink py-4 lg:grid-cols-[1fr_22rem] lg:py-3"
           >
             <h3 className="service-name text-[clamp(2.25rem,6.2vw,6rem)] whitespace-nowrap">{service.name}</h3>

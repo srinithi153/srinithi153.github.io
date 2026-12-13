@@ -128,6 +128,7 @@ export const services = [
   { name: 'Sound design', detail: 'Ambience, hits and silence. Half of what you feel is here.' },
   { name: 'Motion graphics', detail: 'Titles, captions and type that move with the cut.' },
   { name: 'Graphic design', detail: 'Social posts, thumbnails, posters and ads, plus UI/UX screens for apps and websites.' },
+  { name: 'Social media management', detail: 'Your accounts handled from idea to post: planning, shooting, editing and publishing.' },
 ];
 
 /** start/end are positions on the timeline, 0 to 100. Steps overlap because the real ones do. */

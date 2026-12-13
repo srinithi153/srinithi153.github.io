@@ -91,9 +91,14 @@
   font-stretch: 62%;
   transition: font-stretch 0.6s var(--ease-cut), color 0.25s;
 }
-.service-row[data-active='true'] .service-name { font-stretch: 118%; color: var(--color-accent); }
+/* Long names stretch only as far as the space beside them allows. */
+.service-row[data-long='true'] { --stretch: 70%; }
+@media (max-width: 22.4rem) { .service-row[data-long='true'] { --stretch: 62%; } }
+@media (min-width: 48rem) and (max-width: 63.99rem) { .service-row[data-long='true'] { --stretch: 118%; } }
+@media (min-width: 80rem) { .service-row[data-long='true'] { --stretch: 82%; } }
+.service-row[data-active='true'] .service-name { font-stretch: var(--stretch, 118%); color: var(--color-accent); }
 @media (hover: hover) {
-  .service-row:hover .service-name { font-stretch: 118%; color: var(--color-accent); }
+  .service-row:hover .service-name { font-stretch: var(--stretch, 118%); color: var(--color-accent); }
 }
 
 /* Work: rows justify themselves from each clip's own ratio --------------- */
