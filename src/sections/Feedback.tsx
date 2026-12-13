@@ -4,6 +4,10 @@ import type { Project } from '../data/portfolio';
 import { feedback, feedbackMailto } from '../data/site';
 import { testimonials } from '../data/testimonials';
 
+/** Turns *this* into highlighted text. */
+const highlight = (text: string) =>
+  text.split('*').map((part, i) => (i % 2 ? <strong key={i} className="font-bold text-accent">{part}</strong> : part));
+
 /** Client testimonials, then an invitation to leave one. With no testimonials yet, only the invitation shows. */
 export function Feedback({ onOpen }: { onOpen: (project: Project, playlist: Project[]) => void }) {
   const any = testimonials.length > 0;
@@ -14,7 +18,7 @@ export function Feedback({ onOpen }: { onOpen: (project: Project, playlist: Proj
       {any && (
         <ul className="mt-10 grid gap-y-16 lg:mt-16">
           {testimonials.map(({ name, company, context, quote, video }) => (
-            <li key={name + company} className={video ? 'grid gap-x-[clamp(2rem,6vw,6rem)] gap-y-6 md:grid-cols-[auto_1fr] md:items-end' : ''}>
+            <li key={name + company} className={video ? 'grid gap-x-[clamp(2rem,6vw,6rem)] gap-y-6 md:grid-cols-[auto_1fr] md:items-start lg:items-end' : ''}>
               {video && (
                 <button
                   type="button"
@@ -31,8 +35,18 @@ export function Feedback({ onOpen }: { onOpen: (project: Project, playlist: Proj
                 </button>
               )}
               <div>
-                {quote && <blockquote className="mb-6 max-w-[34ch] text-[clamp(1.375rem,2.1vw,2rem)] leading-[1.3] font-medium">“{quote}”</blockquote>}
-                <h3 className="text-[clamp(2.25rem,5.5vw,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.015em] [font-stretch:80%]">{name}</h3>
+                {quote && (
+                  <blockquote className="mb-10 grid max-w-[44ch] gap-y-4 text-[clamp(1.1875rem,1.75vw,1.625rem)] leading-[1.4]">
+                    {quote.map((paragraph, i) => (
+                      <p key={paragraph}>
+                        {i === 0 && '“'}
+                        {highlight(paragraph)}
+                        {i === quote.length - 1 && '”'}
+                      </p>
+                    ))}
+                  </blockquote>
+                )}
+                <h3 className={`leading-[0.95] font-extrabold tracking-[-0.015em] [font-stretch:80%] ${quote ? 'text-[clamp(2rem,3.4vw,3.5rem)]' : 'text-[clamp(2.25rem,5.5vw,5.5rem)]'}`}>{name}</h3>
                 <p className="mt-3 text-xl font-semibold">{company}</p>
                 <p className="mt-2 max-w-[30rem] text-lg leading-normal text-ink-soft">{context}</p>
               </div>
