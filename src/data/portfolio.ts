@@ -162,9 +162,9 @@ export const portfolio: Project[] = [
  * Numbers from Srinithi, as shown on Instagram on 13 Dec 2026.
  */
 export const instagramReels = [
-  { title: 'Free AI tools you need to know', cover: '/posters/ig-ai-tools.webp', views: '3M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/Dd6GdC6OXG_/' },
-  { title: 'Study resources for exams', cover: '/posters/ig-exam-resources.webp', views: '2.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DbnE5mUO32_/' },
-  { title: 'Productivity tools and tricks', cover: '/posters/ig-productivity.webp', views: '3.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DakulirOepq/' },
+  { title: 'Free AI tools you need to know', cover: '/posters/ig-ai-tools.webp', views: '3.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/Dd6GdC6OXG_/' },
+  { title: 'Study resources for exams', cover: '/posters/ig-exam-resources.webp', views: '2.6M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DbnE5mUO32_/' },
+  { title: 'Productivity tools and tricks', cover: '/posters/ig-productivity.webp', views: '3.4M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DakulirOepq/' },
 ];
 
 export const ratioOf = (aspect: AspectRatio): number => {
