@@ -98,13 +98,13 @@ export const portfolio: Project[] = [
 
 /**
  * Reels that live on Instagram. Listed as links under the videos.
- * `views` is typed by hand and does not update itself: round down ("2M+") so it stays true. Leave it '' to hide it.
- * Last checked 13 Dec 2026: 2,060,297 / 1,160,383 / 727,316.
+ * `views` is typed by hand and does not update itself. Leave it '' to hide it.
+ * Numbers from Srinithi, as shown on Instagram on 13 Dec 2026.
  */
 export const instagramReels = [
-  { title: 'Free AI tools you need to know', cover: '/posters/ig-ai-tools.webp', views: '2M+', account: '@absndexcuses', url: 'https://www.instagram.com/reel/Dd6GdC6OXG_/' },
-  { title: 'Study resources for exams', cover: '/posters/ig-exam-resources.webp', views: '1.1M+', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DbnE5mUO32_/' },
-  { title: 'Productivity tools and tricks', cover: '/posters/ig-productivity.webp', views: '720K+', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DakulirOepq/' },
+  { title: 'Free AI tools you need to know', cover: '/posters/ig-ai-tools.webp', views: '3M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/Dd6GdC6OXG_/' },
+  { title: 'Study resources for exams', cover: '/posters/ig-exam-resources.webp', views: '2.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DbnE5mUO32_/' },
+  { title: 'Productivity tools and tricks', cover: '/posters/ig-productivity.webp', views: '3.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DakulirOepq/' },
 ];
 
 export const ratioOf = (aspect: AspectRatio): number => {
