@@ -72,12 +72,27 @@ export function Work({ onOpen }: { onOpen: Open }) {
           <ul className="mt-5 border-b-2 border-[#5b5e5e]">
             {instagramReels.map((reel) => (
               <li key={reel.url} className="border-t-2 border-[#5b5e5e]">
-                <a href={reel.url} target="_blank" rel="noreferrer" className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_14rem_auto]">
-                  <span className="text-[clamp(1.375rem,2.6vw,2.25rem)] leading-tight font-bold [font-stretch:90%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[6px]">
-                    {reel.title}
+                <a
+                  href={reel.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group grid grid-cols-[6.5rem_1fr_auto] items-center gap-x-4 py-4 sm:grid-cols-[9rem_1fr_auto_auto] sm:gap-x-[clamp(1.5rem,4vw,4rem)]"
+                >
+                  <img src={reel.cover} alt="" width={480} height={854} loading="lazy" className="aspect-[9/16] w-full object-cover" />
+                  <span className="min-w-0">
+                    <span className="block text-[clamp(1.375rem,3.4vw,3rem)] leading-[1.05] font-bold [font-stretch:90%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[6px]">
+                      {reel.title}
+                    </span>
+                    <span className="mt-2 block text-suite-soft">For {reel.account}</span>
+                    {reel.views && <span className="mt-3 block text-lg font-bold sm:hidden">{reel.views} views</span>}
                   </span>
-                  <span className="text-suite-soft max-sm:order-last">For {reel.account}</span>
-                  <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  {reel.views && (
+                    <span className="text-right max-sm:hidden">
+                      <span className="block text-[clamp(2rem,4.6vw,4.25rem)] leading-none font-extrabold [font-stretch:80%]">{reel.views}</span>
+                      <span className="mt-1 block text-suite-soft">views</span>
+                    </span>
+                  )}
+                  <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-8" aria-hidden />
                   <span className="sr-only">(opens Instagram)</span>
                 </a>
               </li>
