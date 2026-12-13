@@ -44,7 +44,7 @@ export function Lightbox({ playlist, project, onChange, onClose }: Props) {
       ref={dialog}
       aria-label={project ? `${project.title}, video` : 'Video'}
       className="screen bg-suite-dark text-paper"
-      onClose={onClose}
+      onClose={() => !dialog.current?.open && onClose()} // ignore a late event if another video has opened
       onKeyDown={onKeyDown}
     >
       {project && (
