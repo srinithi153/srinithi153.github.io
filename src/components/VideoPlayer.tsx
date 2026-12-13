@@ -9,7 +9,7 @@ type IOSVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 let savedVolume = 0.9;
 let savedMuted = false;
 
-const iconButton = 'grid size-11 shrink-0 place-items-center text-paper hover:bg-tally focus-visible:outline-offset-[-3px]';
+const iconButton = 'grid size-11 shrink-0 place-items-center text-paper hover:bg-accent focus-visible:outline-offset-[-3px]';
 
 /** Plays one project. Mount with key={project.id} so each video starts clean. */
 export function VideoPlayer({ project }: { project: Project }) {
@@ -152,7 +152,7 @@ export function VideoPlayer({ project }: { project: Project }) {
               type="button"
               aria-label={`Play ${project.title}`}
               onClick={toggle}
-              className="absolute top-1/2 left-1/2 grid size-20 -translate-1/2 place-items-center bg-tally text-paper hover:bg-tally-deep"
+              className="absolute top-1/2 left-1/2 grid size-20 -translate-1/2 place-items-center bg-accent text-paper hover:bg-accent-deep"
             >
               <Play className="size-8 fill-current" aria-hidden />
             </button>

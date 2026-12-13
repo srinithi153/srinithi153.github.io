@@ -31,7 +31,7 @@ export function Contact() {
   usePlayhead(section, (x) => headline.current?.set(x));
 
   return (
-    <section ref={section} id="contact" data-tone="tally" className="gutter relative z-10 flex min-h-svh flex-col bg-tally pt-28 text-paper">
+    <section ref={section} id="contact" data-tone="accent" className="gutter relative z-10 flex min-h-svh flex-col bg-accent pt-28 text-paper">
       <div className="my-auto">
         <RollHeadline ref={headline} as="h2" lines={contact.headline} />
 

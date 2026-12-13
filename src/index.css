@@ -2,9 +2,11 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 @theme {
-  /* Tally: the red light that means the camera is rolling. */
-  --color-tally: #c81e10;
-  --color-tally-deep: #a5150a;
+  /* Accent: the site color. Change these three (and the two copies in index.html and favicon.svg) to recolor everything. */
+  --color-accent: #1240c4;
+  --color-accent-deep: #0c2f96;
+  /* Brighter version for thin lines and bars on the dark grey sections. */
+  --color-accent-lit: #4d7dff;
   /* Suite: the neutral grey of a grading room, so footage color reads true. */
   --color-suite: #2d2d2d;
   --color-suite-dark: #171717;
@@ -89,9 +91,9 @@
   font-stretch: 62%;
   transition: font-stretch 0.6s var(--ease-cut), color 0.25s;
 }
-.service-row[data-active='true'] .service-name { font-stretch: 118%; color: var(--color-tally); }
+.service-row[data-active='true'] .service-name { font-stretch: 118%; color: var(--color-accent); }
 @media (hover: hover) {
-  .service-row:hover .service-name { font-stretch: 118%; color: var(--color-tally); }
+  .service-row:hover .service-name { font-stretch: 118%; color: var(--color-accent); }
 }
 
 /* Work: rows justify themselves from each clip's own ratio --------------- */
@@ -153,10 +155,10 @@
 }
 .range::-webkit-slider-runnable-track {
   height: 3px;
-  background: linear-gradient(to right, var(--color-tally) var(--fill, 0%), #5b5e5e var(--fill, 0%));
+  background: linear-gradient(to right, var(--color-accent-lit) var(--fill, 0%), #5b5e5e var(--fill, 0%));
 }
 .range::-moz-range-track { height: 3px; background: #5b5e5e; }
-.range::-moz-range-progress { height: 3px; background: var(--color-tally); }
+.range::-moz-range-progress { height: 3px; background: var(--color-accent-lit); }
 .range::-webkit-slider-thumb { appearance: none; width: 4px; height: 18px; margin-top: -7.5px; background: var(--color-paper); }
 .range::-moz-range-thumb { width: 4px; height: 18px; border: 0; border-radius: 0; background: var(--color-paper); }
 

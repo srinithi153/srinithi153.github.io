@@ -12,7 +12,7 @@ interface Props {
   onClose: () => void;
 }
 
-const navButton = 'grid size-11 place-items-center hover:bg-tally';
+const navButton = 'grid size-11 place-items-center hover:bg-accent';
 
 export function Lightbox({ playlist, project, onChange, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);

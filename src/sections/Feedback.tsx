@@ -23,7 +23,7 @@ export function Feedback({ onOpen }: { onOpen: (project: Project, playlist: Proj
                   className="group relative block w-full max-w-[25rem] md:w-[min(40vw,25rem)]"
                 >
                   <img src={video.cover} alt={`${name} speaking to the camera`} width={720} height={1280} loading="lazy" className="w-full" />
-                  <span className="absolute bottom-0 left-0 inline-flex items-center gap-3 bg-ink py-4 pr-5 pl-4 font-semibold text-paper transition-colors group-hover:bg-tally">
+                  <span className="absolute bottom-0 left-0 inline-flex items-center gap-3 bg-ink py-4 pr-5 pl-4 font-semibold text-paper transition-colors group-hover:bg-accent">
                     <Play className="size-5 fill-current" aria-hidden />
                     Play
                     <span className="tabular-nums">{video.length}</span>
@@ -48,7 +48,7 @@ export function Feedback({ onOpen }: { onOpen: (project: Project, playlist: Proj
         </div>
         <a
           href={feedbackMailto}
-          className="group inline-flex items-center gap-6 bg-ink py-5 pr-5 pl-6 text-xl font-bold text-paper [font-stretch:108%] hover:bg-tally"
+          className="group inline-flex items-center gap-6 bg-ink py-5 pr-5 pl-6 text-xl font-bold text-paper [font-stretch:108%] hover:bg-accent"
         >
           Send feedback
           <ArrowUpRight className="size-7 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />

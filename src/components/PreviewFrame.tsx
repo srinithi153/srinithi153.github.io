@@ -13,7 +13,7 @@ interface Props {
   className?: string;
 }
 
-/** A poster image that becomes a silent, looping preview while active, with a red line tracking its progress. */
+/** A poster image that becomes a silent, looping preview while active, with a blue line tracking its progress. */
 export function PreviewFrame({ project, active, ratio = ratioOf(project.aspectRatio), eager, delay = 140, className = '' }: Props) {
   const line = useRef<HTMLSpanElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -54,7 +54,7 @@ export function PreviewFrame({ project, active, ratio = ratioOf(project.aspectRa
           <span
             ref={line}
             aria-hidden
-            className="absolute inset-x-0 bottom-0 z-10 h-1 origin-left bg-tally transition-transform duration-300 ease-linear"
+            className="absolute inset-x-0 bottom-0 z-10 h-1 origin-left bg-accent-lit transition-transform duration-300 ease-linear"
             style={{ transform: 'scaleX(0)' }}
           />
         </>

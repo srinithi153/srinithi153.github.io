@@ -61,8 +61,8 @@ export function Hero({ onOpen }: { onOpen: (p: Project) => void }) {
     <section
       ref={section}
       id="top"
-      data-tone="tally"
-      className="gutter sticky grid min-h-svh grid-rows-[1fr_auto] bg-tally pt-16 pb-6 text-paper"
+      data-tone="accent"
+      className="gutter sticky grid min-h-svh grid-rows-[1fr_auto] bg-accent pt-16 pb-6 text-paper"
     >
       <div className="relative flex flex-col justify-center gap-[clamp(0.75rem,2.2svh,1.5rem)] py-3">
         <div className="hero-tracks">
@@ -83,7 +83,7 @@ export function Hero({ onOpen }: { onOpen: (p: Project) => void }) {
             ))}
           </ul>
         </div>
-        <span ref={needle} aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-paper ring-2 ring-tally" />
+        <span ref={needle} aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-paper ring-2 ring-accent" />
       </div>
 
       <div className="grid items-end gap-x-10 gap-y-5 pt-3 lg:grid-cols-[minmax(0,30rem)_1fr]">
@@ -91,7 +91,7 @@ export function Hero({ onOpen }: { onOpen: (p: Project) => void }) {
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:justify-end">
           <button
             type="button"
-            className="grid size-11 place-items-center hover:bg-tally-deep max-lg:order-3 max-sm:order-2"
+            className="grid size-11 place-items-center hover:bg-accent-deep max-lg:order-3 max-sm:order-2"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? 'Play background clips' : 'Pause background clips'}
           >

@@ -21,7 +21,7 @@ export function Experience() {
                 <ul className="mt-5 flex flex-wrap gap-x-10 gap-y-4">
                   {job.accounts.map((account) => (
                     <li key={account.handle}>
-                      <a href={account.url} target="_blank" rel="noreferrer" className="font-semibold underline decoration-2 underline-offset-4 hover:text-tally">
+                      <a href={account.url} target="_blank" rel="noreferrer" className="font-semibold underline decoration-2 underline-offset-4 hover:text-accent">
                         {account.handle}
                         <span className="sr-only"> (opens Instagram)</span>
                       </a>

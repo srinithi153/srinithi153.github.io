@@ -36,7 +36,7 @@ export function Process() {
             return (
               <li key={step.name} style={{ '--from': step.start, '--to': step.end } as CSSProperties}>
                 <div className="timeline-clip relative h-12 overflow-hidden bg-[#4a4c4c]">
-                  <span aria-hidden className="timeline-fill absolute inset-0 origin-left bg-tally" />
+                  <span aria-hidden className="timeline-fill absolute inset-0 origin-left bg-accent-lit" />
                   <span aria-hidden className="relative block px-3 text-2xl leading-[3rem] font-extrabold tabular-nums">
                     {i + 1}
                   </span>

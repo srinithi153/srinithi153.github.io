@@ -37,7 +37,7 @@ export function Work({ onOpen }: { onOpen: Open }) {
               type="button"
               aria-pressed={filter === name}
               onClick={() => choose(name)}
-              className="border-b-2 border-transparent py-2 font-medium text-suite-soft transition-colors hover:text-paper aria-pressed:border-tally aria-pressed:text-paper"
+              className="border-b-2 border-transparent py-2 font-medium text-suite-soft transition-colors hover:text-paper aria-pressed:border-accent-lit aria-pressed:text-paper"
             >
               {name}
             </button>
@@ -115,7 +115,7 @@ function Clip({ project, onOpen }: { project: Project; onOpen: () => void }) {
     <button type="button" className="group block w-full text-left" aria-label={`Play ${project.title}, ${project.category}`} onClick={onOpen} {...handlers}>
       <PreviewFrame project={project} active={active} />
       <span className="mt-3 flex items-start gap-2.5">
-        <Play className="mt-1.5 size-3.5 shrink-0 fill-current transition-colors group-hover:text-[#ff5a48]" aria-hidden />
+        <Play className="mt-1.5 size-3.5 shrink-0 fill-current transition-colors group-hover:text-accent-lit" aria-hidden />
         <span className="min-w-0">
           <span className="block text-lg leading-snug font-bold [font-stretch:108%]">{project.title}</span>
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-suite-soft">

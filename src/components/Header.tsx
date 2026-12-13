@@ -12,7 +12,7 @@ const links = [
 ];
 
 const tones = {
-  tally: 'bg-tally text-paper',
+  accent: 'bg-accent text-paper',
   paper: 'bg-paper text-ink',
   suite: 'bg-suite text-paper',
 } as const;
@@ -20,7 +20,7 @@ const tones = {
 /** The bar takes the color of whichever section is under it, and marks that section's link. */
 export function Header() {
   const menu = useRef<HTMLDialogElement>(null);
-  const [tone, setTone] = useState<keyof typeof tones>('tally');
+  const [tone, setTone] = useState<keyof typeof tones>('accent');
   const [current, setCurrent] = useState('');
 
   useEffect(() => {
@@ -71,7 +71,7 @@ export function Header() {
         <Menu className="size-6" aria-hidden />
       </button>
 
-      <dialog ref={menu} aria-label="Menu" className="screen bg-tally text-paper">
+      <dialog ref={menu} aria-label="Menu" className="screen bg-accent text-paper">
         <div className="gutter flex min-h-full flex-col">
           <div className="flex h-16 items-center justify-between">
             <span className="text-lg font-bold [font-stretch:112%]">{site.name}</span>
