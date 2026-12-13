@@ -34,10 +34,11 @@ export function Services() {
       </ul>
 
       <h2 className="mt-20 text-xl font-semibold lg:mt-28">Tools I use</h2>
-      <ul className="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-x-10">
         {tools.map((tool) => (
-          <li key={tool} className="text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.05] font-bold text-balance">
-            {tool}
+          <li key={tool.name}>
+            <img src={tool.logo} alt="" width={256} height={250} loading="lazy" className="w-[clamp(4.5rem,7.5vw,7rem)]" />
+            <span className="mt-4 block text-[clamp(1.25rem,1.9vw,1.75rem)] leading-[1.1] font-bold text-balance">{tool.name}</span>
           </li>
         ))}
       </ul>

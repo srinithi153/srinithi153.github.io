@@ -90,7 +90,13 @@ export const brands = {
   ],
 };
 
-export const tools = ['Adobe Premiere Pro', 'Adobe After Effects', 'DaVinci Resolve', 'CapCut'];
+/** Logo files live in public/logos. They belong to their owners and are shown only to name the software. */
+export const tools = [
+  { name: 'Adobe Premiere Pro', logo: '/logos/premiere-pro.svg' },
+  { name: 'Adobe After Effects', logo: '/logos/after-effects.svg' },
+  { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.svg' },
+  { name: 'CapCut', logo: '/logos/capcut.svg' },
+];
 
 /**
  * Real quotes only, with the person’s permission. The quotes appear on the site as soon as there is one here:
