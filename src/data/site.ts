@@ -70,7 +70,7 @@ export const experience = {
       role: 'Social media manager, videographer and video editor',
       duration: '1 year 5 months',
       detail:
-        'I ran the brand’s social media from idea to post: planning and shooting videos, editing reels and creatives, and publishing them across platforms. The work was there to make the brand easier to notice, keep its audience engaged and give it one consistent presence online.',
+        'I managed the brand’s social media from idea to post: planning and shooting videos, editing reels and creatives, and publishing them across platforms. The work was there to make the brand easier to notice, keep its audience engaged and give it one consistent presence online.',
       accounts: undefined,
       photo: {
         src: '/photos/shoot-green-screen.webp',
