@@ -20,7 +20,7 @@ Open http://localhost:5173. `npm run build` makes the production version in `dis
 | Name, email, social links, WhatsApp, all written copy, services, process | `src/data/site.ts` |
 | Videos | `src/data/portfolio.ts` |
 | Colors and type | the `@theme` block at the top of `src/index.css` |
-| Portrait | put the file in `public`, then set `about.photo.src` in `site.ts` |
+| Portrait | replace `public/photos/srinithi.webp` (4:5, about 880 x 1100). Remove location data from the photo first |
 
 Jobs, brands, certificates and tools are in `src/data/site.ts` (`experience`, `brands`, `certifications`, `tools`). Client testimonials, written or on video, are in `src/data/testimonials.ts`.
 
@@ -28,7 +28,6 @@ Before you publish:
 
 - [ ] Search the project for `[` placeholders in `site.ts` and replace them. The About copy is a draft written for you, so edit it until it is true and sounds like you.
 - [ ] Replace every entry marked `placeholder: true` in `portfolio.ts`.
-- [ ] Replace the stand-in image in `about.photo` with your portrait, then delete `placeholderNote`.
 - [ ] Set `site.url` to the live address and add a 1200 x 630 image at `public/og-image.jpg`. Together they give you a preview card when the link is shared.
 
 ## Adding your videos

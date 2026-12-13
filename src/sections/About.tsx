@@ -11,13 +11,12 @@ export function About() {
           <img
             src={about.photo.src}
             alt={about.photo.alt}
-            width={720}
-            height={720}
+            width={880}
+            height={1100}
             loading="lazy"
             decoding="async"
             className="aspect-[4/5] w-full max-w-lg object-cover lg:ml-auto"
           />
-          {about.photo.placeholderNote && <figcaption className="mt-2 max-w-lg text-sm text-ink-soft lg:ml-auto">{about.photo.placeholderNote}</figcaption>}
         </figure>
 
         <div className="lg:col-span-7">

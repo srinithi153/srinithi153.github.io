@@ -44,10 +44,8 @@ export const about = {
     'So I start with the sound off and look for the story. Then the sound comes back and the pacing changes completely. Color comes last, once the cut holds up without it.',
   specialties: ['talking-head reels', 'explainers', 'brand promos'],
   photo: {
-    src: '/posters/blinds.webp',
-    alt: 'Afternoon light through window blinds falling across a dark red wall',
-    /** Delete this line once the photo is yours. */
-    placeholderNote: 'Placeholder. Your portrait goes here.',
+    src: '/photos/srinithi.webp',
+    alt: 'Srinithi J in a field of sunflowers, looking at the camera',
   },
 };
 
