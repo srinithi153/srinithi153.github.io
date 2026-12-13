@@ -90,11 +90,11 @@ export const brands = {
   ],
 };
 
-/** Logo files live in public/logos. They belong to their owners and are shown only to name the software. */
+/** Logo files live in public/logos, with credits in CREDITS.txt. They belong to their owners and are shown only to name the software. */
 export const tools = [
   { name: 'Adobe Premiere Pro', logo: '/logos/premiere-pro.svg' },
   { name: 'Adobe After Effects', logo: '/logos/after-effects.svg' },
-  { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.svg' },
+  { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.webp' },
   { name: 'CapCut', logo: '/logos/capcut.svg' },
 ];
 
