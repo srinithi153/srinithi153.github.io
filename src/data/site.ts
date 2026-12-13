@@ -98,15 +98,10 @@ export const tools = [
   { name: 'CapCut', logo: '/logos/capcut.svg' },
 ];
 
-/**
- * Real quotes only, with the person’s permission. The quotes appear on the site as soon as there is one here:
- * { quote: 'What they said.', name: 'Their name', role: 'Their job, company' },
- */
-export const testimonials: { quote: string; name: string; role: string }[] = [];
-
+/** The testimonials themselves are in testimonials.ts. */
 export const feedback = {
   heading: 'Worked with me?',
-  headingWithQuotes: 'What clients say',
+  headingWithTestimonials: 'What clients say',
   text: 'Tell me what went well and what I could do better. With your permission, I’ll share your words here.',
   emailSubject: 'Feedback on your editing',
   emailBody: 'Your name and role:\n\nThe project we worked on:\n\nWhat went well:\n\nWhat could be better:\n\nMay I show this on my website? (yes / no):\n',

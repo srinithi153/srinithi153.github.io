@@ -51,7 +51,7 @@ export function Lightbox({ playlist, project, onChange, onClose }: Props) {
         <div className="flex min-h-full flex-col" onClick={(e) => e.target === e.currentTarget && onClose()}>
           <div className="flex items-center justify-between py-1.5 pr-1.5 pl-4 sm:pl-6">
             <p className="text-sm text-suite-soft tabular-nums">
-              {index + 1} of {playlist.length}
+              {playlist.length > 1 && `${index + 1} of ${playlist.length}`}
             </p>
             <div className="flex">
               {playlist.length > 1 && (

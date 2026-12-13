@@ -22,7 +22,7 @@ Open http://localhost:5173. `npm run build` makes the production version in `dis
 | Colors and type | the `@theme` block at the top of `src/index.css` |
 | Portrait | put the file in `public`, then set `about.photo.src` in `site.ts` |
 
-Jobs, brands, tools and client quotes are in `src/data/site.ts` (`experience`, `brands`, `tools`, `testimonials`). Quotes stay hidden until you add a real one.
+Jobs, brands and tools are in `src/data/site.ts` (`experience`, `brands`, `tools`). Client testimonials, written or on video, are in `src/data/testimonials.ts`.
 
 Before you publish:
 

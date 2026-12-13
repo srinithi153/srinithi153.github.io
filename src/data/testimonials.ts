@@ -1,0 +1,34 @@
+import type { Project } from './portfolio';
+
+export interface Testimonial {
+  name: string;
+  company: string;
+  /** What you did for them. Facts only. */
+  context: string;
+  /** Their exact words, if you have them in writing. */
+  quote?: string;
+  /** A video of them speaking. It opens in the same player as the portfolio. */
+  video?: { cover: string; length: string; project: Project };
+}
+
+/** Real clients only, with their permission. Leave the list empty and the section just asks for feedback. */
+export const testimonials: Testimonial[] = [
+  {
+    name: 'Gowshiga',
+    company: 'National Prime Exporters',
+    context: 'I ran the company’s social media for 1 year 5 months, from shooting and editing to publishing.',
+    video: {
+      cover: '/posters/testimonial-gowshiga-cover.webp',
+      length: '0:57',
+      project: {
+        id: 'testimonial-gowshiga',
+        title: 'Gowshiga',
+        category: 'National Prime Exporters',
+        description: 'Client testimonial. I ran the company’s social media for 1 year 5 months, from shooting and editing to publishing.',
+        videoUrl: '/videos/testimonial-gowshiga.mp4',
+        thumbnailUrl: '/posters/testimonial-gowshiga.webp',
+        aspectRatio: '9:16',
+      },
+    },
+  },
+];

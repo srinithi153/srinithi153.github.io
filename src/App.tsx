@@ -37,7 +37,7 @@ export function App() {
         <Experience />
         <Services />
         <Process />
-        <Feedback />
+        <Feedback onOpen={open} />
         <Contact />
       </main>
       <Lightbox playlist={playlist} project={current} onChange={setCurrent} onClose={() => setCurrent(null)} />
