@@ -35,7 +35,7 @@ export const hero = {
 };
 
 export const about = {
-  heading: 'I watch everything before I cut anything.',
+  heading: 'Making every word and moment count.',
   /** Shown large. */
   intro: 'Hi, I’m Srinithi, a video editor with 2+ years of experience.',
   /** One entry per paragraph. */
