@@ -39,7 +39,7 @@ export const about = {
   intro:
     `Hi, I’m Srinithi, a video editor with 2+ years of experience. Most of what makes an edit good is already in the footage: a look held half a second too long, a laugh nobody planned. My job is to notice it and build around it.`,
   philosophy:
-    'I care about rhythm more than effects. If a transition is the thing you remember, I probably got it wrong. I’d rather you remember the person, the place, or the product.',
+    'I have a master’s in clinical psychology, so I think a lot about why people keep watching. I care about rhythm more than effects. If a transition is the thing you remember, I probably got it wrong. I’d rather you remember the person, the place, or the product.',
   approach:
     'So I start with the sound off and look for the story. Then the sound comes back and the pacing changes completely. Color comes last, once the cut holds up without it.',
   specialties: ['talking-head reels', 'explainers', 'brand promos'],
@@ -81,8 +81,10 @@ export const experience = {
   ],
 };
 
-/** When you finish one, change its status and add the share link as `url`. */
+/** Degrees, then certificates. When you finish one, change its status and add the share link as `url`. */
 export const certifications: { name: string; status: string; url?: string }[] = [
+  { name: 'MSc Clinical Psychology', status: 'Jain (Deemed-to-be University), 2023–2025' },
+  { name: 'BSc Psychology', status: 'PSG College of Arts and Science, 2020–2023' },
   {
     name: 'Google UX Design Professional Certificate',
     status: 'Completed July 2026',
