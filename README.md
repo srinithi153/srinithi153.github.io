@@ -26,7 +26,7 @@ Before you publish:
 
 - [ ] Search the project for `[` placeholders in `site.ts` and replace them. The About copy is a draft written for you, so edit it until it is true and sounds like you.
 - [ ] Replace every entry marked `placeholder: true` in `portfolio.ts`.
-- [ ] Delete `about.photo.placeholderNote` once the portrait is yours.
+- [ ] Replace the stand-in image in `about.photo` with your portrait, then delete `placeholderNote`.
 - [ ] Set `site.url` to the live address and add a 1200 x 630 image at `public/og-image.jpg`. Together they give you a preview card when the link is shared.
 
 ## Adding your videos
@@ -69,11 +69,11 @@ ffmpeg -ss 2 -t 6 -i public/videos/reel.mp4 -an -vf "scale=720:-2" -c:v libx264 
 },
 ```
 
-The order of the list is the order on the page. Categories are whatever you type; the filters build themselves. The first five `featured` entries make up the hero strip, and the first featured 16:9 video opens the Work section.
+The order of the list is the order on the page. Categories are whatever you type; the filters build themselves. The first five `featured` entries make up the hero strip, and the first featured video opens the Work section. `focus` sets which part stays visible when the hero crops a clip. Reels that live on Instagram go in the `instagramReels` list in the same file.
 
 ### Where to host the files
 
-- **Up to about 10 MB each:** keep them in `public/videos`.
+- **Up to about 15 MB each:** keep them in `public/videos`.
 - **Larger:** use Firebase Storage so they stay out of Git. Storage needs the Blaze (pay as you go) plan. Upload the file in the Firebase console, copy its download URL, and use that as `videoUrl`. Allow public reading of that folder only, under Storage > Rules:
 
 ```

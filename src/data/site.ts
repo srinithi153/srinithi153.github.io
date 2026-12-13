@@ -11,7 +11,7 @@ export const site = {
   role: 'Video editor',
   /** Full live address, e.g. "https://my-portfolio.web.app". Needed for social share previews. */
   url: 'https://srinithi153.github.io',
-  seoDescription: 'Portfolio of a video editor working across short-form, cinematic edits and brand films.',
+  seoDescription: 'Srinithi J is a video editor making reels, explainers and brand promos. Watch the work and get in touch.',
 
   email: 'srinithi152003@gmail.com',
   emailSubject: "Let's work together",
@@ -42,7 +42,7 @@ export const about = {
     'I care about rhythm more than effects. If a transition is the thing you remember, I probably got it wrong. I’d rather you remember the person, the place, or the product.',
   approach:
     'So I start with the sound off and look for the story. Then the sound comes back and the pacing changes completely. Color comes last, once the cut holds up without it.',
-  specialties: ['short-form and reels', 'cinematic edits', 'brand films'],
+  specialties: ['talking-head reels', 'explainers', 'brand promos'],
   photo: {
     src: '/posters/blinds.webp',
     alt: 'Afternoon light through window blinds falling across a dark red wall',

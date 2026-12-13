@@ -31,7 +31,7 @@ export function PreviewFrame({ project, active, ratio = ratioOf(project.aspectRa
   }, [active, delay]);
 
   return (
-    <span className={`frame block ${className}`} style={{ '--r': ratio } as CSSProperties}>
+    <span className={`frame block ${className}`} style={{ '--r': ratio, '--focus': project.focus ?? '50% 50%' } as CSSProperties}>
       <img src={project.thumbnailUrl} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
       {mounted && (
         <>

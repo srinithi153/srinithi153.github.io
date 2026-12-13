@@ -1,18 +1,19 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Play } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import { PlaceholderTag } from '../components/PlaceholderTag';
 import { PreviewFrame } from '../components/PreviewFrame';
 import { TrimHeading } from '../components/TrimHeading';
-import { categories, portfolio, ratioOf, type Project } from '../data/portfolio';
+import { categories, instagramReels, portfolio, ratioOf, type Project } from '../data/portfolio';
 import { prefersReducedMotion } from '../lib/env';
 
 type Open = (project: Project, playlist: Project[]) => void;
 
 const ALL = 'All';
-const lead = portfolio.find((p) => p.featured && ratioOf(p.aspectRatio) > 1.5);
+const lead = portfolio.find((p) => p.featured);
+const leadIsTall = lead && ratioOf(lead.aspectRatio) < 1;
 
 export function Work({ onOpen }: { onOpen: Open }) {
   const [filter, setFilter] = useState(ALL);
@@ -20,10 +21,12 @@ export function Work({ onOpen }: { onOpen: Open }) {
   const showLead = filter === ALL && lead;
   const sheet = showLead ? list.filter((p) => p !== lead) : list;
 
+  const sum = sheet.reduce((total, p) => total + ratioOf(p.aspectRatio), 0);
+
   const choose = (next: string) => {
     if (next === filter) return;
     if (!document.startViewTransition || prefersReducedMotion()) setFilter(next);
-    else document.startViewTransition(() => flushSync(() => setFilter(next)));
+    else document.startViewTransition(() => flushSync(() => setFilter(next))).ready.catch(() => {}); // a quick second click skips the first animation
   };
 
   // The page below moves when the list changes length.
@@ -50,13 +53,38 @@ export function Work({ onOpen }: { onOpen: Open }) {
 
       {showLead && <Lead project={lead} onOpen={() => onOpen(lead, list)} />}
 
-      <ul className="sheet mt-10 sm:mt-14" data-filtered={filter !== ALL}>
+      <ul
+        className="sheet mt-10 sm:mt-14"
+        data-filtered={filter !== ALL}
+        data-single={sum < 3}
+        style={{ '--sum': sum, '--gaps': sheet.length - 1 } as CSSProperties}
+      >
         {sheet.map((project) => (
           <li key={project.id} data-wide={ratioOf(project.aspectRatio) >= 1} style={{ '--r': ratioOf(project.aspectRatio), viewTransitionName: `clip-${project.id}` } as CSSProperties}>
             <Clip project={project} onOpen={() => onOpen(project, list)} />
           </li>
         ))}
       </ul>
+
+      {instagramReels.length > 0 && (
+        <div className="mt-20 lg:mt-28">
+          <h3 className="text-xl font-semibold">More edits on Instagram</h3>
+          <ul className="mt-5 border-b-2 border-[#5b5e5e]">
+            {instagramReels.map((reel) => (
+              <li key={reel.url} className="border-t-2 border-[#5b5e5e]">
+                <a href={reel.url} target="_blank" rel="noreferrer" className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_14rem_auto]">
+                  <span className="text-[clamp(1.375rem,2.6vw,2.25rem)] leading-tight font-bold [font-stretch:90%] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[6px]">
+                    {reel.title}
+                  </span>
+                  <span className="text-suite-soft max-sm:order-last">For {reel.account}</span>
+                  <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  <span className="sr-only">(opens Instagram)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
@@ -114,27 +142,32 @@ function Lead({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
     <button
       type="button"
-      className="group mt-10 block w-full text-left sm:mt-14"
+      className={`group mt-10 w-full text-left sm:mt-14 ${leadIsTall ? 'grid gap-x-[clamp(2rem,6vw,6rem)] gap-y-5 md:grid-cols-[auto_1fr] md:items-end' : 'block'}`}
       style={{ viewTransitionName: `clip-${project.id}` }}
       aria-label={`Play ${project.title}, ${project.category}`}
       onClick={onOpen}
       {...handlers}
     >
-      <span ref={frame} className="block">
-        <PreviewFrame project={project} active={active} className="max-sm:!aspect-[4/3]" />
+      <span ref={frame} className={leadIsTall ? 'block md:w-[min(44vw,27rem)]' : 'block'}>
+        <PreviewFrame project={project} active={active} className={leadIsTall ? '' : 'max-sm:!aspect-[4/3]'} />
       </span>
-      <span className="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-[1fr_minmax(0,26rem)] sm:items-start">
-        <span className="flex items-start gap-3">
-          <Play className="mt-[0.45em] size-5 shrink-0 fill-current text-xl transition-colors group-hover:text-[#ff5a48]" aria-hidden />
-          <span>
-            <span className="block text-3xl leading-tight font-bold [font-stretch:112%]">{project.title}</span>
-            <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-suite-soft">
-              {project.category}
-              {project.placeholder && <PlaceholderTag />}
-            </span>
+      <span className={leadIsTall ? 'block' : 'mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-[1fr_minmax(0,26rem)] sm:items-start'}>
+        <span className="block">
+          <span className={`block font-extrabold ${leadIsTall ? 'text-[clamp(2.5rem,7vw,7rem)] leading-[0.92] tracking-[-0.015em] [font-stretch:80%]' : 'text-3xl leading-tight [font-stretch:112%]'}`}>
+            {project.title}
+          </span>
+          <span className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-suite-soft">
+            {project.category}
+            {project.placeholder && <PlaceholderTag />}
           </span>
         </span>
-        <span className="block text-suite-soft sm:pt-1.5">{project.description}</span>
+        <span className={`block max-w-[30rem] ${leadIsTall ? 'mt-3 text-lg leading-snug' : 'text-suite-soft sm:pt-1.5'}`}>{project.description}</span>
+        {leadIsTall && (
+          <span className="mt-6 inline-flex items-center gap-3 bg-paper py-3.5 pr-5 pl-4 font-semibold text-ink group-hover:bg-white">
+            <Play className="size-4 fill-current" aria-hidden />
+            Watch the reel
+          </span>
+        )}
       </span>
     </button>
   );
