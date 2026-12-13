@@ -1,7 +1,6 @@
-import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Play } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import { PlaceholderTag } from '../components/PlaceholderTag';
 import { PreviewFrame } from '../components/PreviewFrame';
@@ -12,16 +11,11 @@ import { prefersReducedMotion } from '../lib/env';
 type Open = (project: Project, playlist: Project[]) => void;
 
 const ALL = 'All';
-const lead = portfolio.find((p) => p.featured);
-const leadIsTall = lead && ratioOf(lead.aspectRatio) < 1;
 
 export function Work({ onOpen }: { onOpen: Open }) {
   const [filter, setFilter] = useState(ALL);
   const list = filter === ALL ? portfolio : portfolio.filter((p) => p.category === filter);
-  const showLead = filter === ALL && lead;
-  const sheet = showLead ? list.filter((p) => p !== lead) : list;
-
-  const sum = sheet.reduce((total, p) => total + ratioOf(p.aspectRatio), 0);
+  const sum = list.reduce((total, p) => total + ratioOf(p.aspectRatio), 0);
 
   const choose = (next: string) => {
     if (next === filter) return;
@@ -51,15 +45,13 @@ export function Work({ onOpen }: { onOpen: Open }) {
         </div>
       </div>
 
-      {showLead && <Lead project={lead} onOpen={() => onOpen(lead, list)} />}
-
       <ul
         className="sheet mt-10 sm:mt-14"
         data-filtered={filter !== ALL}
         data-single={sum < 3}
-        style={{ '--sum': sum, '--gaps': sheet.length - 1 } as CSSProperties}
+        style={{ '--sum': sum, '--gaps': list.length - 1 } as CSSProperties}
       >
-        {sheet.map((project) => (
+        {list.map((project) => (
           <li key={project.id} data-wide={ratioOf(project.aspectRatio) >= 1} style={{ '--r': ratioOf(project.aspectRatio), viewTransitionName: `clip-${project.id}` } as CSSProperties}>
             <Clip project={project} onOpen={() => onOpen(project, list)} />
           </li>
@@ -131,58 +123,6 @@ function Clip({ project, onOpen }: { project: Project; onOpen: () => void }) {
             {project.placeholder && <PlaceholderTag />}
           </span>
         </span>
-      </span>
-    </button>
-  );
-}
-
-/** The opening piece. It starts behind heavy letterbox bars that draw back as you scroll to it. */
-function Lead({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const { active, handlers } = usePreview();
-  const frame = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const tween = gsap.fromTo(
-      frame.current,
-      { clipPath: 'inset(24% 0% 24% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: frame.current, start: 'top 85%', end: 'center 55%', scrub: 0.4 } },
-    );
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, []);
-
-  return (
-    <button
-      type="button"
-      className={`group mt-10 w-full text-left sm:mt-14 ${leadIsTall ? 'grid gap-x-[clamp(2rem,6vw,6rem)] gap-y-5 md:grid-cols-[auto_1fr] md:items-end' : 'block'}`}
-      style={{ viewTransitionName: `clip-${project.id}` }}
-      aria-label={`Play ${project.title}, ${project.category}`}
-      onClick={onOpen}
-      {...handlers}
-    >
-      <span ref={frame} className={leadIsTall ? 'block md:w-[min(44vw,27rem)]' : 'block'}>
-        <PreviewFrame project={project} active={active} className={leadIsTall ? '' : 'max-sm:!aspect-[4/3]'} />
-      </span>
-      <span className={leadIsTall ? 'block' : 'mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-[1fr_minmax(0,26rem)] sm:items-start'}>
-        <span className="block">
-          <span className={`block font-extrabold ${leadIsTall ? 'text-[clamp(2.5rem,7vw,7rem)] leading-[0.92] tracking-[-0.015em] [font-stretch:80%]' : 'text-3xl leading-tight [font-stretch:112%]'}`}>
-            {project.title}
-          </span>
-          <span className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-suite-soft">
-            {project.category}
-            {project.placeholder && <PlaceholderTag />}
-          </span>
-        </span>
-        <span className={`block max-w-[30rem] ${leadIsTall ? 'mt-3 text-lg leading-snug' : 'text-suite-soft sm:pt-1.5'}`}>{project.description}</span>
-        {leadIsTall && (
-          <span className="mt-6 inline-flex items-center gap-3 bg-paper py-3.5 pr-5 pl-4 font-semibold text-ink group-hover:bg-white">
-            <Play className="size-4 fill-current" aria-hidden />
-            Watch the reel
-          </span>
-        )}
       </span>
     </button>
   );

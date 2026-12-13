@@ -25,7 +25,7 @@ export interface Project {
   aspectRatio: AspectRatio;
   /** The part to keep in view when the hero crops the clip, as 'left% top%'. Default is the center. */
   focus?: string;
-  /** Featured videos appear in the hero strip (first five). The first featured one opens the Work section. */
+  /** Featured videos appear in the hero strip (first five). */
   featured?: boolean;
   /** Optional short, silent, small clip for hover and the hero strip. Recommended when the full video is over 10 MB. */
   previewUrl?: string;

@@ -69,7 +69,7 @@ ffmpeg -ss 2 -t 6 -i public/videos/reel.mp4 -an -vf "scale=720:-2" -c:v libx264 
 },
 ```
 
-The order of the list is the order on the page. Categories are whatever you type; the filters build themselves. The first five `featured` entries make up the hero strip, and the first featured video opens the Work section. `focus` sets which part stays visible when the hero crops a clip. Reels that live on Instagram go in the `instagramReels` list in the same file, each with a cover image and a view count you type in yourself (it does not update on its own).
+The order of the list is the order on the page. Categories are whatever you type; the filters build themselves. The first five `featured` entries make up the hero strip; the Work section shows every video at the same size. `focus` sets which part stays visible when the hero crops a clip. Reels that live on Instagram go in the `instagramReels` list in the same file, each with a cover image and a view count you type in yourself (it does not update on its own).
 
 ### Where to host the files
 

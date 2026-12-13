@@ -109,10 +109,14 @@
   flex: var(--r) 1 calc(var(--r) * var(--row));
   min-width: 0;
 }
-/* A set that fits one row shares the full width, up to a comfortable height. */
+/* A set that fits one row shares the full width. Filtered sets stop at a comfortable height. */
 .sheet[data-single='true'] > li {
   flex: 0 1 calc((100% - var(--gaps) * clamp(0.75rem, 1.2vw, 1.25rem)) * var(--r) / var(--sum));
-  max-width: calc(var(--r) * 38rem);
+}
+.sheet[data-single='true'][data-filtered='true'] > li { max-width: calc(var(--r) * 38rem); }
+/* Tablets: three verticals to a row, all the same size. */
+@media (max-width: 64rem) {
+  .sheet[data-single='true'] > li[data-wide='false'] { flex-basis: calc((100% - 2 * clamp(0.75rem, 1.2vw, 1.25rem)) / 3); }
 }
 
 /* Phones: verticals sit in pairs, everything else takes the full width. */
