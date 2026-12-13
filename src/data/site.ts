@@ -7,20 +7,19 @@
  */
 
 export const site = {
-  name: '[Your Name]',
+  name: 'Srinithi J',
   role: 'Video editor',
   /** Full live address, e.g. "https://my-portfolio.web.app". Needed for social share previews. */
   url: 'https://srinithi153.github.io',
   seoDescription: 'Portfolio of a video editor working across short-form, cinematic edits and brand films.',
 
-  email: 'your.email@example.com',
+  email: 'srinithi152003@gmail.com',
   emailSubject: "Let's work together",
 
   /** Leave href empty and the site shows the label as unlinked text, never a dead link. */
   socials: [
-    { label: 'Instagram', href: '' },
-    { label: 'YouTube', href: '' },
-    { label: 'LinkedIn', href: '' },
+    { label: 'Instagram', href: 'https://www.instagram.com/nithifilms/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/srinithi-j-5314311b8/' },
   ],
   /** Digits only with country code, e.g. "919876543210". Leave empty to hide WhatsApp. */
   whatsapp: '',
@@ -38,7 +37,7 @@ export const hero = {
 export const about = {
   heading: 'I watch everything before I cut anything.',
   intro:
-    `Hi, I’m ${site.name}. Most of what makes an edit good is already in the footage: a look held half a second too long, a laugh nobody planned. My job is to notice it and build around it.`,
+    `Hi, I’m Srinithi. Most of what makes an edit good is already in the footage: a look held half a second too long, a laugh nobody planned. My job is to notice it and build around it.`,
   philosophy:
     'I care about rhythm more than effects. If a transition is the thing you remember, I probably got it wrong. I’d rather you remember the person, the place, or the product.',
   approach:
