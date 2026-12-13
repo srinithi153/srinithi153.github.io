@@ -22,6 +22,8 @@ Open http://localhost:5173. `npm run build` makes the production version in `dis
 | Colors and type | the `@theme` block at the top of `src/index.css` |
 | Portrait | put the file in `public`, then set `about.photo.src` in `site.ts` |
 
+Jobs, brands, tools and client quotes are in `src/data/site.ts` (`experience`, `brands`, `tools`, `testimonials`). Quotes stay hidden until you add a real one.
+
 Before you publish:
 
 - [ ] Search the project for `[` placeholders in `site.ts` and replace them. The About copy is a draft written for you, so edit it until it is true and sounds like you.

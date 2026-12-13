@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { services } from '../data/site';
+import { services, tools } from '../data/site';
 
 /** A type list. Hovering stretches a row; on touch screens, the row in the middle of the screen stretches. */
 export function Services() {
@@ -29,6 +29,15 @@ export function Services() {
           >
             <h3 className="service-name text-[clamp(2.25rem,6.2vw,6rem)] whitespace-nowrap">{service.name}</h3>
             <p className="text-ink-soft lg:text-ink">{service.detail}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="mt-20 text-xl font-semibold lg:mt-28">Tools I use</h2>
+      <ul className="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tools.map((tool) => (
+          <li key={tool} className="text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.05] font-bold text-balance">
+            {tool}
           </li>
         ))}
       </ul>

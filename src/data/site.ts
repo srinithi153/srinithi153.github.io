@@ -11,7 +11,7 @@ export const site = {
   role: 'Video editor',
   /** Full live address, e.g. "https://my-portfolio.web.app". Needed for social share previews. */
   url: 'https://srinithi153.github.io',
-  seoDescription: 'Srinithi J is a video editor making reels, explainers and brand promos. Watch the work and get in touch.',
+  seoDescription: 'Srinithi J is a video editor with 2+ years of experience in reels, explainers and brand promos. Watch the work and get in touch.',
 
   email: 'srinithi152003@gmail.com',
   emailSubject: "Let's work together",
@@ -31,13 +31,13 @@ export const hero = {
     ['Stories', 'told'],
     ['through', 'motion'],
   ] as [string, string][],
-  intro: 'I’m a video editor. I take raw footage and find the story in it, then cut until you can feel it.',
+  intro: 'I’m a video editor with 2+ years of experience. I take raw footage and find the story in it, then cut until you can feel it.',
 };
 
 export const about = {
   heading: 'I watch everything before I cut anything.',
   intro:
-    `Hi, I’m Srinithi. Most of what makes an edit good is already in the footage: a look held half a second too long, a laugh nobody planned. My job is to notice it and build around it.`,
+    `Hi, I’m Srinithi, a video editor with 2+ years of experience. Most of what makes an edit good is already in the footage: a look held half a second too long, a laugh nobody planned. My job is to notice it and build around it.`,
   philosophy:
     'I care about rhythm more than effects. If a transition is the thing you remember, I probably got it wrong. I’d rather you remember the person, the place, or the product.',
   approach:
@@ -49,6 +49,61 @@ export const about = {
     /** Delete this line once the photo is yours. */
     placeholderNote: 'Placeholder. Your portrait goes here.',
   },
+};
+
+export const experience = {
+  heading: '2+ years of experience',
+  /** Newest first. */
+  jobs: [
+    {
+      company: 'Adersh Koushik, content creator',
+      role: 'Primary video editor',
+      duration: '8 months, current',
+      detail:
+        'I edit short-form videos for both of his Instagram accounts, with the focus on storytelling, pacing, retention and what feels native to the platform. For brand collaborations, I adapt each edit to the company’s guidelines and campaign goals.',
+      /** Typed by hand. Update the numbers as the accounts grow. */
+      accounts: [
+        { handle: '@absndexcuses', growth: '200K followers when I joined, 500K+ now', url: 'https://www.instagram.com/absndexcuses/' },
+        { handle: '@smartfinancebyadersh', growth: '45K+ followers', url: 'https://www.instagram.com/smartfinancebyadersh/' },
+      ],
+    },
+    {
+      company: 'National Prime Exporters',
+      role: 'Social media manager, videographer and video editor',
+      duration: '1 year 5 months',
+      detail:
+        'I ran the brand’s social media from idea to post: planning and shooting videos, editing reels and creatives, and publishing them across platforms. The work was there to make the brand easier to notice, keep its audience engaged and give it one consistent presence online.',
+      accounts: undefined,
+    },
+  ],
+};
+
+export const brands = {
+  heading: '25+ brand collaborations edited',
+  note: 'Videos made with these brands for Adersh Koushik’s accounts, edited by me. A selection:',
+  groups: [
+    { name: 'Payments and banking', names: ['Paytm', 'PhonePe', 'BHIM', 'Axis Bank'] },
+    { name: 'Technology and infrastructure', names: ['ChatGPT', 'Adani Vizhinjam Port', 'Regain'] },
+    { name: 'Insurance and investing', names: ['Star Health Insurance', 'ACKO', 'Ditto Insurance', 'Wint Wealth'] },
+    { name: 'Personal care and home', names: ['The Man Company', 'Bare Anatomy', 'Emma Mattress'] },
+    { name: 'Education', names: ['Vishlesan i-Hub, IIT Patna', 'Vels University'] },
+  ],
+};
+
+export const tools = ['Adobe Premiere Pro', 'Adobe After Effects', 'DaVinci Resolve', 'CapCut'];
+
+/**
+ * Real quotes only, with the person’s permission. The quotes appear on the site as soon as there is one here:
+ * { quote: 'What they said.', name: 'Their name', role: 'Their job, company' },
+ */
+export const testimonials: { quote: string; name: string; role: string }[] = [];
+
+export const feedback = {
+  heading: 'Worked with me?',
+  headingWithQuotes: 'What clients say',
+  text: 'Tell me what went well and what I could do better. With your permission, I’ll share your words here.',
+  emailSubject: 'Feedback on your editing',
+  emailBody: 'Your name and role:\n\nThe project we worked on:\n\nWhat went well:\n\nWhat could be better:\n\nMay I show this on my website? (yes / no):\n',
 };
 
 export const services = [
@@ -80,3 +135,4 @@ export const contact = {
 
 export const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.emailSubject)}`;
 export const whatsappUrl = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '';
+export const feedbackMailto = `mailto:${site.email}?subject=${encodeURIComponent(feedback.emailSubject)}&body=${encodeURIComponent(feedback.emailBody.replace(/\n/g, '\r\n'))}`;

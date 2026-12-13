@@ -38,7 +38,7 @@ export const portfolio: Project[] = [
     id: 'vizhinjam-port',
     title: 'Vizhinjam Port',
     category: 'Explainers',
-    description: 'A news explainer on India’s new port. Headline callouts, animated shipping routes and fast cutaways keep a fact-heavy story moving.',
+    description: 'An explainer on India’s new port. Headline callouts, animated shipping routes and fast cutaways keep a fact-heavy story moving.',
     videoUrl: '/videos/vizhinjam-port.mp4',
     previewUrl: '/videos/vizhinjam-port-preview.mp4',
     thumbnailUrl: '/posters/vizhinjam-port.webp',

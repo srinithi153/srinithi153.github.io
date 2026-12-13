@@ -5,6 +5,7 @@ import { mailto, site } from '../data/site';
 const links = [
   { href: '#about', label: 'About' },
   { href: '#work', label: 'Work' },
+  { href: '#experience', label: 'Experience' },
   { href: '#services', label: 'Services' },
   { href: '#process', label: 'Process' },
   { href: '#contact', label: 'Contact' },

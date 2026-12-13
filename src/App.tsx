@@ -6,6 +6,8 @@ import { Lightbox } from './components/Lightbox';
 import { portfolio, type Project } from './data/portfolio';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
+import { Experience } from './sections/Experience';
+import { Feedback } from './sections/Feedback';
 import { Hero } from './sections/Hero';
 import { Process } from './sections/Process';
 import { Services } from './sections/Services';
@@ -32,8 +34,10 @@ export function App() {
         <Hero onOpen={open} />
         <About />
         <Work onOpen={open} />
+        <Experience />
         <Services />
         <Process />
+        <Feedback />
         <Contact />
       </main>
       <Lightbox playlist={playlist} project={current} onChange={setCurrent} onClose={() => setCurrent(null)} />
