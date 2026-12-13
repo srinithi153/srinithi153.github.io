@@ -31,7 +31,7 @@ export const hero = {
     ['Stories', 'told'],
     ['through', 'motion'],
   ] as [string, string][],
-  intro: 'I’m a video editor with 2+ years of experience. I take raw footage and find the story in it, then cut until you can feel it.',
+  intro: 'I’m a video editor with 2+ years of experience, passionate about transforming raw footage into engaging visual stories.',
 };
 
 export const about = {
