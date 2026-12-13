@@ -85,7 +85,7 @@ export function VideoPlayer({ project }: { project: Project }) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const onButton = (e.target as HTMLElement).tagName === 'BUTTON';
     if ((e.key === ' ' && !onButton) || e.key === 'k') toggle();
-    else if (e.key === 'm') toggleMute();
+    else if (e.key === 'm' && !project.silent) toggleMute();
     else if (e.key === 'f') toggleFullscreen();
     else return;
     e.preventDefault();
@@ -179,21 +179,27 @@ export function VideoPlayer({ project }: { project: Project }) {
         <span className="px-1 text-sm whitespace-nowrap tabular-nums">
           {formatTime(time)} / {formatTime(duration)}
         </span>
-        <button type="button" className={iconButton} onClick={toggleMute} aria-label={level === 0 ? 'Unmute' : 'Mute'}>
-          {level === 0 ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}
-        </button>
-        {/* Phones use their hardware buttons; iOS ignores volume set by a page. */}
-        <input
-          type="range"
-          className="range mr-2 w-20 pointer-coarse:hidden"
-          aria-label="Volume"
-          min={0}
-          max={1}
-          step={0.05}
-          value={level}
-          style={{ '--fill': `${level * 100}%` } as CSSProperties}
-          onChange={(e) => changeVolume(Number(e.target.value))}
-        />
+        {project.silent ? (
+          <span className="px-2 text-sm whitespace-nowrap text-suite-soft">No sound</span>
+        ) : (
+          <>
+            <button type="button" className={iconButton} onClick={toggleMute} aria-label={level === 0 ? 'Unmute' : 'Mute'}>
+              {level === 0 ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}
+            </button>
+            {/* Phones use their hardware buttons; iOS ignores volume set by a page. */}
+            <input
+              type="range"
+              className="range mr-2 w-20 pointer-coarse:hidden"
+              aria-label="Volume"
+              min={0}
+              max={1}
+              step={0.05}
+              value={level}
+              style={{ '--fill': `${level * 100}%` } as CSSProperties}
+              onChange={(e) => changeVolume(Number(e.target.value))}
+            />
+          </>
+        )}
         <button
           type="button"
           className={iconButton}

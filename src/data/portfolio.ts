@@ -29,9 +29,14 @@ export interface Project {
   featured?: boolean;
   /** Optional short, silent, small clip for hover and the hero strip. Recommended when the full video is over 10 MB. */
   previewUrl?: string;
+  /** The video has no sound. The player hides its volume controls. */
+  silent?: boolean;
   /** Shows a visible "Placeholder" tag. Delete this line once the entry is your own work. */
   placeholder?: boolean;
 }
+
+/** Videos in this category get their own block under the reels: landscape on the left, vertical on the right. */
+export const CINEMATIC = 'Cinematic';
 
 export const portfolio: Project[] = [
   {
@@ -93,6 +98,61 @@ export const portfolio: Project[] = [
     aspectRatio: '9:16',
     focus: '50% 8%',
     featured: true,
+  },
+  {
+    id: 'kodaikanal',
+    title: 'Kodaikanal',
+    category: CINEMATIC,
+    description: 'Waterfalls, a forest in the mist and clouds rolling over the cliffs, with a stop for pastry on the way.',
+    videoUrl: '/videos/kodaikanal.mp4',
+    previewUrl: '/videos/kodaikanal-preview.mp4',
+    thumbnailUrl: '/posters/kodaikanal.webp',
+    aspectRatio: '16:9',
+    silent: true,
+  },
+  {
+    id: 'munnar',
+    title: 'Munnar',
+    category: CINEMATIC,
+    description: 'Tea gardens, a jeep ride and rivers in full flow, filmed under low grey skies.',
+    videoUrl: '/videos/munnar.mp4',
+    previewUrl: '/videos/munnar-preview.mp4',
+    thumbnailUrl: '/posters/munnar.webp',
+    aspectRatio: '16:9',
+    silent: true,
+  },
+  {
+    id: 'morjim',
+    title: 'Morjim Culture',
+    category: CINEMATIC,
+    description: 'Golden hour at a beach café. Slow frames, silhouettes and the sun going down over the water.',
+    videoUrl: '/videos/morjim.mp4',
+    previewUrl: '/videos/morjim-preview.mp4',
+    thumbnailUrl: '/posters/morjim.webp',
+    aspectRatio: '16:9',
+    silent: true,
+  },
+  {
+    id: 'aquarium',
+    title: 'Aquarium',
+    category: CINEMATIC,
+    description: 'Koi, turtles, a blue crayfish and clownfish, cut around color and movement.',
+    videoUrl: '/videos/aquarium.mp4',
+    previewUrl: '/videos/aquarium-preview.mp4',
+    thumbnailUrl: '/posters/aquarium.webp',
+    aspectRatio: '16:9',
+    silent: true,
+  },
+  {
+    id: 'vintage',
+    title: 'Vintage Portraits',
+    category: CINEMATIC,
+    description: 'Close-up portraits in warm black and white, with one side of each face left in shadow or out of frame.',
+    videoUrl: '/videos/vintage.mp4',
+    previewUrl: '/videos/vintage-preview.mp4',
+    thumbnailUrl: '/posters/vintage.webp',
+    aspectRatio: '9:16',
+    silent: true,
   },
 ];
 

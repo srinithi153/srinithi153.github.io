@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom';
 import { PlaceholderTag } from '../components/PlaceholderTag';
 import { PreviewFrame } from '../components/PreviewFrame';
 import { TrimHeading } from '../components/TrimHeading';
-import { categories, instagramReels, portfolio, ratioOf, type Project } from '../data/portfolio';
+import { categories, CINEMATIC, instagramReels, portfolio, ratioOf, type Project } from '../data/portfolio';
 import { prefersReducedMotion } from '../lib/env';
 
 type Open = (project: Project, playlist: Project[]) => void;
@@ -15,7 +15,9 @@ const ALL = 'All';
 export function Work({ onOpen }: { onOpen: Open }) {
   const [filter, setFilter] = useState(ALL);
   const list = filter === ALL ? portfolio : portfolio.filter((p) => p.category === filter);
-  const sum = list.reduce((total, p) => total + ratioOf(p.aspectRatio), 0);
+  const reels = list.filter((p) => p.category !== CINEMATIC);
+  const cinematic = list.filter((p) => p.category === CINEMATIC);
+  const sum = reels.reduce((total, p) => total + ratioOf(p.aspectRatio), 0);
 
   const choose = (next: string) => {
     if (next === filter) return;
@@ -45,18 +47,33 @@ export function Work({ onOpen }: { onOpen: Open }) {
         </div>
       </div>
 
-      <ul
-        className="sheet mt-10 sm:mt-14"
-        data-filtered={filter !== ALL}
-        data-single={sum < 3}
-        style={{ '--sum': sum, '--gaps': list.length - 1 } as CSSProperties}
-      >
-        {list.map((project) => (
-          <li key={project.id} data-wide={ratioOf(project.aspectRatio) >= 1} style={{ '--r': ratioOf(project.aspectRatio), viewTransitionName: `clip-${project.id}` } as CSSProperties}>
-            <Clip project={project} onOpen={() => onOpen(project, list)} />
-          </li>
-        ))}
-      </ul>
+      {reels.length > 0 && (
+        <ul
+          className="sheet mt-10 sm:mt-14"
+          data-filtered={filter !== ALL}
+          data-single={sum < 3}
+          style={{ '--sum': sum, '--gaps': reels.length - 1 } as CSSProperties}
+        >
+          {reels.map((project) => (
+            <li key={project.id} data-wide={ratioOf(project.aspectRatio) >= 1} style={{ '--r': ratioOf(project.aspectRatio), viewTransitionName: `clip-${project.id}` } as CSSProperties}>
+              <Clip project={project} onOpen={() => onOpen(project, list)} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {cinematic.length > 0 && (
+        <div className={reels.length > 0 ? 'mt-20 lg:mt-28' : 'mt-10 sm:mt-14'}>
+          <h3 className="text-xl font-semibold">Shot and edited by me</h3>
+          <ul className="cinematic mt-5">
+            {cinematic.map((project) => (
+              <li key={project.id} data-tall={ratioOf(project.aspectRatio) < 1} style={{ viewTransitionName: `clip-${project.id}` } as CSSProperties}>
+                <Clip project={project} onOpen={() => onOpen(project, list)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {instagramReels.length > 0 && (
         <div className="mt-20 lg:mt-28">

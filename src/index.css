@@ -129,6 +129,17 @@
 /* Soaks up leftover space so the last row keeps its natural size. */
 .sheet::after { content: ''; flex: 1000 1 0; }
 
+/* Cinematic: landscape clips in pairs, with a vertical one standing beside them at full height. */
+.cinematic { display: grid; gap: clamp(1.5rem, 2.4vw, 2.5rem) clamp(0.75rem, 1.2vw, 1.25rem); }
+@media (min-width: 40.01rem) {
+  .cinematic { grid-template-columns: 1fr 1fr; }
+  .cinematic:has([data-tall='true']) { grid-template-columns: 1fr 1fr 0.74fr; }
+  .cinematic > [data-tall='true'] { grid-column: 3; grid-row: 1 / span 2; }
+  .cinematic > [data-tall='true'] > button { display: flex; flex-direction: column; height: 100%; }
+  .cinematic > [data-tall='true'] .frame { flex: 1; aspect-ratio: auto; }
+}
+@media (max-width: 40rem) { .cinematic > [data-tall='true'] .frame { aspect-ratio: 4 / 5; } }
+
 .frame { aspect-ratio: var(--r); position: relative; overflow: hidden; background: var(--color-suite-dark); }
 .frame > img, .frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
 
