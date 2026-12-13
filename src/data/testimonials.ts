@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
   {
     name: 'Gowshiga',
     company: 'National Prime Exporters',
-    context: 'I ran the company’s social media for 1 year 5 months, from shooting and editing to publishing.',
+    context: 'I managed the company’s social media for 1 year 5 months, from shooting and editing to publishing.',
     quote: [
       'One thing I particularly appreciate about working with her was her *creativity, commitment and ability to deliver work on time*.',
       'She was always open to feedback, willing to make improvements, and quick to adapt and also improvise whenever and whatever is needed. She understood the brand’s requirement and consistently put effort into creating *content that aligned with our brand’s vision* too.',
@@ -29,7 +29,7 @@ export const testimonials: Testimonial[] = [
         id: 'testimonial-gowshiga',
         title: 'Gowshiga',
         category: 'National Prime Exporters',
-        description: 'Client testimonial. I ran the company’s social media for 1 year 5 months, from shooting and editing to publishing.',
+        description: 'Client testimonial. I managed the company’s social media for 1 year 5 months, from shooting and editing to publishing.',
         videoUrl: '/videos/testimonial-gowshiga.mp4',
         thumbnailUrl: '/posters/testimonial-gowshiga.webp',
         aspectRatio: '9:16',
