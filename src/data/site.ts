@@ -96,6 +96,10 @@ export const tools = [
   { name: 'Adobe After Effects', logo: '/logos/after-effects.svg' },
   { name: 'DaVinci Resolve', logo: '/logos/davinci-resolve.webp' },
   { name: 'CapCut', logo: '/logos/capcut.svg' },
+  { name: 'Adobe Photoshop', logo: '/logos/photoshop.svg' },
+  { name: 'Adobe Express', logo: '/logos/adobe-express.webp' },
+  { name: 'Canva', logo: '/logos/canva.svg' },
+  { name: 'Figma', logo: '/logos/figma.svg' },
 ];
 
 /** The testimonials themselves are in testimonials.ts. */

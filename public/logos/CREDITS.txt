@@ -3,3 +3,7 @@ Logos belong to their owners and are shown only to name the software used.
 davinci-resolve.webp: "DaVinci Resolve Studio.png" by Blackmagic Design, via Wikimedia Commons, CC BY-SA 4.0 (resized).
 https://commons.wikimedia.org/wiki/File:DaVinci_Resolve_Studio.png
 https://creativecommons.org/licenses/by-sa/4.0/
+
+adobe-express.webp: from selfh.st/icons, CC BY 4.0 (resized).
+https://github.com/selfhst/icons
+https://creativecommons.org/licenses/by/4.0/
