@@ -36,12 +36,15 @@ export const hero = {
 
 export const about = {
   heading: 'I watch everything before I cut anything.',
-  intro:
-    `Hi, I’m Srinithi, a video editor with 2+ years of experience. Most of what makes an edit good is already in the footage: a look held half a second too long, a laugh nobody planned. My job is to notice it and build around it.`,
-  philosophy:
-    'I have a master’s in clinical psychology, so I think a lot about why people keep watching. I care about rhythm more than effects. If a transition is the thing you remember, I probably got it wrong. I’d rather you remember the person, the place, or the product.',
-  approach:
-    'So I start with the sound off and look for the story. Then the sound comes back and the pacing changes completely. Color comes last, once the cut holds up without it.',
+  /** Shown large. */
+  intro: 'Hi, I’m Srinithi, a video editor with 2+ years of experience.',
+  /** One entry per paragraph. */
+  body: [
+    'I believe the best moments in an edit are often already there in the footage: a thought-provoking pause, an unexpected laugh, a change in expression, or a sentence that deserves a little more room to breathe. My job is to notice them, find the story they tell, and build around them.',
+    'With a master’s degree in Clinical Psychology, I’m naturally drawn to what makes people pay attention, connect, and keep watching. That perspective shapes how I edit. I value rhythm over unnecessary effects and storytelling over flashy transitions. If the edit is what you remember rather than the message itself, something probably needs rethinking.',
+    'I start by understanding the content, identifying the strongest moments, and finding a narrative that feels natural. From there, I shape the pacing, refine the cuts, and use sound, music, and visual elements to hold attention without distracting from what’s being said. Colour and finishing touches come last.',
+    'Because, to me, good editing isn’t about making every cut noticeable. It’s about making every moment count.',
+  ],
   specialties: ['talking-head reels', 'explainers', 'brand promos'],
   photo: {
     src: '/photos/srinithi.webp',

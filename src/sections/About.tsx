@@ -21,11 +21,12 @@ export function About() {
 
         <div className="lg:col-span-7">
           <p className="max-w-[34ch] text-[clamp(1.375rem,2.1vw,2rem)] leading-[1.3] font-medium">{about.intro}</p>
-          <div className="mt-10 grid max-w-3xl gap-x-10 gap-y-5 sm:grid-cols-2">
-            <p>{about.philosophy}</p>
-            <p>{about.approach}</p>
+          <div className="mt-8 grid max-w-[62ch] gap-y-5">
+            {about.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-          <p className="mt-10 max-w-3xl border-t-2 border-ink pt-4 font-semibold">
+          <p className="mt-10 max-w-[62ch] border-t-2 border-ink pt-4 font-semibold">
             Mostly: {about.specialties.join(', ')}.
           </p>
         </div>
