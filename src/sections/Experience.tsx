@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { TrimHeading } from '../components/TrimHeading';
 import { brands, certifications, experience } from '../data/site';
 
@@ -31,6 +32,27 @@ export function Experience() {
                 </ul>
               )}
             </div>
+            {job.photos && (
+              <figure className="mt-4 lg:col-span-12 lg:mt-6">
+                <ul className="grid grid-cols-2 gap-[clamp(0.75rem,1.2vw,1.25rem)] sm:flex">
+                  {job.photos.items.map((photo) => (
+                    <li key={photo.src} className="min-w-0 sm:basis-0" style={{ flexGrow: photo.ratio }}>
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={Math.round(880 * photo.ratio)}
+                        height={880}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[3/4] w-full object-cover object-left sm:aspect-(--r)"
+                        style={{ '--r': photo.ratio } as CSSProperties}
+                      />
+                    </li>
+                  ))}
+                </ul>
+                <figcaption className="mt-3 text-ink-soft">{job.photos.caption}</figcaption>
+              </figure>
+            )}
           </li>
         ))}
       </ol>

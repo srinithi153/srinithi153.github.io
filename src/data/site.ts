@@ -72,6 +72,16 @@ export const experience = {
       detail:
         'I ran the brand’s social media from idea to post: planning and shooting videos, editing reels and creatives, and publishing them across platforms. The work was there to make the brand easier to notice, keep its audience engaged and give it one consistent presence online.',
       accounts: undefined,
+      photos: {
+        caption: 'Behind the scenes at the shoots. I took these photos.',
+        /** ratio is width divided by height. */
+        items: [
+          { src: '/photos/shoot-green-screen.webp', ratio: 0.75, alt: 'A phone on a ring light stand recording a presenter in front of a green screen' },
+          { src: '/photos/shoot-bowl.webp', ratio: 0.75, alt: 'A presenter stirring a painted clay bowl under a ring light' },
+          { src: '/photos/shoot-muesli.webp', ratio: 1.108, alt: 'A hand placing a jar of soaked muesli beside a pack of Oraw Mighty Millet Muesli' },
+          { src: '/photos/shoot-cookies.webp', ratio: 0.75, alt: 'A presenter holding two boxes of millet cookies in front of a green screen' },
+        ],
+      },
     },
   ],
 };
