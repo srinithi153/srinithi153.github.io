@@ -61,6 +61,17 @@ export function Experience() {
             <li key={certificate.name} className="border-t-2 border-ink pt-4">
               <p className="max-w-[22ch] text-[clamp(1.375rem,2.1vw,2rem)] leading-[1.15] font-bold text-balance">{certificate.name}</p>
               <p className="mt-2 text-ink-soft">{certificate.status}</p>
+              {certificate.url && (
+                <a
+                  href={certificate.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View certificate: ${certificate.name}`}
+                  className="mt-3 inline-block py-1 font-semibold underline decoration-2 underline-offset-4 hover:text-accent"
+                >
+                  View certificate
+                </a>
+              )}
             </li>
           ))}
         </ul>

@@ -76,9 +76,13 @@ export const experience = {
   ],
 };
 
-/** Change the status to 'Completed' when you finish one. */
-export const certifications = [
-  { name: 'Google UX Design Professional Certificate', status: 'Completed' },
+/** When you finish one, change its status and add the share link as `url`. */
+export const certifications: { name: string; status: string; url?: string }[] = [
+  {
+    name: 'Google UX Design Professional Certificate',
+    status: 'Completed July 2026',
+    url: 'https://www.credly.com/badges/8d23aaf3-8127-4d27-9fb4-a384df0f65de',
+  },
   { name: 'Adobe Graphic Designer Professional Certificate', status: 'In progress' },
 ];
 
