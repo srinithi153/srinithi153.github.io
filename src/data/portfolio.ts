@@ -163,7 +163,7 @@ export const portfolio: Project[] = [
  */
 export const instagramReels = [
   { title: 'The hidden trap in insurance renewals', cover: '/posters/ig-insurance.jpg', views: '9.9M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DeKFqVnuxRZ/' },
-  { title: 'Free AI tools you need to know', cover: '/posters/ig-ai-tools.webp', views: '3.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/Dd6GdC6OXG_/' },
+  { title: 'Free AI tools you need to know', cover: '/posters/ig-ai-tools.webp', views: '3.9M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/Dd6GdC6OXG_/' },
   { title: 'Productivity tools and tricks', cover: '/posters/ig-productivity.webp', views: '3.4M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DakulirOepq/' },
   { title: 'Study resources for exams', cover: '/posters/ig-exam-resources.webp', views: '2.6M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DbnE5mUO32_/' },
   { title: 'Save ₹30,000 when you buy a bike', cover: '/posters/ig-bike-savings.jpg', views: '1.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DZWvBGcuBf4/' },
