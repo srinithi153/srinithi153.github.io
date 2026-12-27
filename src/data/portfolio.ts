@@ -159,12 +159,15 @@ export const portfolio: Project[] = [
 /**
  * Reels that live on Instagram. Listed as links under the videos.
  * `views` is typed by hand and does not update itself. Leave it '' to hide it.
- * Numbers from Srinithi, as shown on Instagram on 13 Dec 2026.
+ * Order: highest views first. Numbers from Srinithi, December 2026.
  */
 export const instagramReels = [
+  { title: 'The hidden trap in insurance renewals', cover: '/posters/ig-insurance.jpg', views: '9.9M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DeKFqVnuxRZ/' },
   { title: 'Free AI tools you need to know', cover: '/posters/ig-ai-tools.webp', views: '3.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/Dd6GdC6OXG_/' },
-  { title: 'Study resources for exams', cover: '/posters/ig-exam-resources.webp', views: '2.6M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DbnE5mUO32_/' },
   { title: 'Productivity tools and tricks', cover: '/posters/ig-productivity.webp', views: '3.4M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DakulirOepq/' },
+  { title: 'Study resources for exams', cover: '/posters/ig-exam-resources.webp', views: '2.6M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DbnE5mUO32_/' },
+  { title: 'Save ₹30,000 when you buy a bike', cover: '/posters/ig-bike-savings.jpg', views: '1.8M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DZWvBGcuBf4/' },
+  { title: 'The biggest financial mistake in your 20s and 30s', cover: '/posters/ig-financial-mistake.jpg', views: '1M', account: '@absndexcuses', url: 'https://www.instagram.com/reel/DZ49PTnRG6l/' },
 ];
 
 export const ratioOf = (aspect: AspectRatio): number => {
