@@ -93,7 +93,11 @@ export const certifications: { name: string; status: string; url?: string }[] = 
     status: 'Completed July 2026',
     url: 'https://www.credly.com/badges/8d23aaf3-8127-4d27-9fb4-a384df0f65de',
   },
-  { name: 'Adobe Graphic Designer Professional Certificate', status: 'In progress' },
+  {
+    name: 'Adobe Graphic Designer Professional Certificate',
+    status: 'Completed December 2026',
+    url: 'https://www.credly.com/badges/ddc36169-0451-45f7-bdc4-94e09f2cb961/public_url',
+  },
 ];
 
 export const brands = {
